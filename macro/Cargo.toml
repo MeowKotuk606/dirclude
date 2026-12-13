@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 description = "Macro of dirclude"
+repository = "https://github.com/MeowKotuk606/dirclude"
 
 [lib]
 proc-macro = true

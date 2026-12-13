@@ -14,7 +14,7 @@ edition = "2024"
 dirclude = { version = "0.1.0", features = ["full"] }
 
 [build-dependencies]
-dirclude_core = "0.1.0"
+dirclude-core = "0.1.0"
 ```
 
 ## build.rs

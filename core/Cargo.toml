@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 description = "dirclude main code"
+repository = "https://github.com/MeowKotuk606/dirclude"
 
 [dependencies]
 walkdir = "3.1.1"
