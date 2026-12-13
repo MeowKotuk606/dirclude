@@ -1,0 +1,68 @@
+[package]
+name = "dirclude-macro"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Macro of dirclude"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+dirclude-core  = { workspace = true }
+syn = "3.0"
+quote = "1.0"
+walkdir = "3.1"
+mime_guess = "2.0"
+tree_magic_mini = "3.2"
+sha2 = "0.10"
+proc-macro2 = "1.0.107"
+
+flate2 = { version = "1.1", optional = true }
+brotli = { version = "9.1", optional = true }
+zstd = { version = "0.14", optional = true }
+
+minify-html = { version = "=0.18.1", optional = true }
+lightningcss = { version = "1.0.0-alpha.72", optional = true }
+iksel-core = { version = "0.4", optional = true }
+
+oxvg_optimiser = { version = "0.0.10", optional = true }
+oxvg_ast = { version = "0.0.10", optional = true, features = ["roxmltree"] }
+
+oxc_minifier = { version = "=0.95", optional = true }
+oxc_allocator = { version = "=0.95", optional = true }
+oxc_codegen = { version = "=0.95", optional = true }
+oxc_parser = { version = "=0.95", optional = true }
+oxc_span = { version = "=0.95", optional = true }
+
+[features]
+full = [
+    "minify",
+    "zstd",
+    "gzip",
+    "br",
+]
+
+gzip = ["dep:flate2"]
+zstd = ["dep:zstd"]
+br = ["dep:brotli"]
+
+minify-html = ["dep:minify-html"]
+minify-css = ["dep:lightningcss"]
+minify-xml = ["dep:iksel-core"]
+minify-svg = ["dep:oxvg_optimiser", "dep:oxvg_ast"]
+minify-js = [
+    "dep:oxc_minifier",
+    "dep:oxc_allocator",
+    "dep:oxc_codegen",
+    "dep:oxc_parser",
+    "dep:oxc_span"
+]
+
+minify = [
+    "minify-html",
+    "minify-css",
+    "minify-xml",
+    "minify-svg",
+    "minify-js"
+]

@@ -1,0 +1,45 @@
+[package]
+name = "dirclude"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Macro for embedding folders into binary with compression and minification at compile time."
+
+[workspace]
+members = ["core", "macro"]
+
+[workspace.dependencies]
+dirclude-core  = { version = "0.1.0", path = "core"  }
+dirclude-macro = { version = "0.1.0", path = "macro" }
+
+[dependencies]
+dirclude-core  = { workspace = true }
+dirclude-macro = { workspace = true }
+
+[features]
+full = [
+    "dirclude-macro/full",
+    "minify",
+    "zstd",
+    "gzip",
+    "br",
+]
+
+zstd = ["dirclude-macro/zstd"]
+gzip = ["dirclude-macro/gzip"]
+br = ["dirclude-macro/br"]
+
+minify-html = ["dirclude-macro/minify-html"]
+minify-css = ["dirclude-macro/minify-css"]
+minify-xml = ["dirclude-macro/minify-xml"]
+minify-svg = ["dirclude-macro/minify-svg"]
+minify-js = ["dirclude-macro/minify-js"]
+
+minify = [
+    "dirclude-macro/minify",
+    "minify-html",
+    "minify-css",
+    "minify-xml",
+    "minify-svg",
+    "minify-js"
+]
